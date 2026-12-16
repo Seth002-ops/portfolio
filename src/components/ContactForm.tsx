@@ -10,6 +10,7 @@ export default function ContactForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -31,6 +32,14 @@ export default function ContactForm() {
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
+    if (honeypot.trim()) {
+      setStatus("sent");
+      setName("");
+      setEmail("");
+      setMessage("");
+      setHoneypot("");
+      return;
+    }
     setStatus("sending");
     try {
       const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
@@ -42,7 +51,7 @@ export default function ContactForm() {
           message,
           _subject: `Portfolio enquiry from ${name || "a visitor"}`,
           _template: "table",
-          _captcha: "false",
+          _honey: honeypot,
         }),
       });
       const data = await res.json().catch(() => null);
@@ -55,6 +64,7 @@ export default function ContactForm() {
       setName("");
       setEmail("");
       setMessage("");
+      setHoneypot("");
     } catch {
       setErrorMessage("The form could not send now.");
       setStatus("error");
@@ -81,6 +91,17 @@ export default function ContactForm() {
           <input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="jane@company.com" className={input} />
         </div>
       </div>
+
+      <input
+        type="text"
+        name="_honey"
+        value={honeypot}
+        onChange={(e) => setHoneypot(e.target.value)}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="hidden"
+      />
 
       <div className="mt-4">
         <label htmlFor="message" className="mb-1.5 block text-xs text-slate-400">Message</label>

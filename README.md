@@ -74,3 +74,5 @@ Code: https://github.com/Seth002-ops/portfolio. Pushes to the `main` branch depl
 ## Contact form
 
 The form sends messages through FormSubmit (`formsubmit.co/ajax/sethstein02@gmail.com`) directly to the Gmail inbox. It stores nothing on this site. The first submission triggers a one-time activation email from FormSubmit; click the link in that email to turn on delivery. The form also offers "Open in Gmail" and "Use email app" fallback links.
+
+The form has a hidden `_honey` honeypot field. If a bot fills it, the form stops the submission before it is sent. FormSubmit's reCAPTCHA is left at its default (on); `_captcha` is not set to `false`.
