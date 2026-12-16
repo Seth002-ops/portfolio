@@ -134,7 +134,7 @@ export default function GitHubStats() {
             {[
               { icon: BookOpen, label: "Public repositories", value: user.public_repos },
               { icon: Users, label: "Followers", value: user.followers },
-              { icon: GitBranch, label: "Projects shipped", value: 3 },
+              { icon: GitBranch, label: "Main projects built", value: 5 },
               { icon: Star, label: "Account since", value: new Date(user.created_at).getFullYear() },
             ].map((s) => (
               <div key={s.label} className="card card-hover p-5">

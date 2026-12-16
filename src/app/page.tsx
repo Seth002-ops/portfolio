@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Download, ExternalLink, Github, Mail, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Download, ExternalLink, Github, Mail, MapPin, MessageCircle } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import Typewriter from "@/components/Typewriter";
 import SectionHeading from "@/components/SectionHeading";
@@ -61,13 +61,16 @@ export default function HomePage() {
                 <a href={`mailto:${profile.email}`} aria-label="Email" className="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-slate-300 transition hover:border-emerald-400/40 hover:text-white">
                   <Mail size={17} />
                 </a>
+                <a href={profile.whatsappUrl} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-slate-300 transition hover:border-emerald-400/40 hover:text-white">
+                  <MessageCircle size={17} />
+                </a>
               </div>
             </Reveal>
 
             <Reveal delay={0.25}>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-500">
                 <span className="inline-flex items-center gap-1.5"><MapPin size={13} /> {profile.location}</span>
-                <span>3 complete applications shipped</span>
+                <span>5 main projects built</span>
                 <span>1 live in production</span>
                 <span>{profile.email}</span>
               </div>

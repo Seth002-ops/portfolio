@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Github, Linkedin, Mail, MessageCircle } from "lucide-react";
 import { profile } from "@/data/profile";
 
 const columns = [
@@ -41,6 +41,9 @@ export default function Footer() {
             </a>
             <a href={`mailto:${profile.email}`} aria-label="Email" className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 text-slate-300 transition hover:border-emerald-400/40 hover:text-white">
               <Mail size={16} />
+            </a>
+            <a href={profile.whatsappUrl} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 text-slate-300 transition hover:border-emerald-400/40 hover:text-white">
+              <MessageCircle size={16} />
             </a>
             <a
               href={profile.linkedinUrl.startsWith("[") ? "#" : profile.linkedinUrl}

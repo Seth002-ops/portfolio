@@ -15,6 +15,7 @@ export const profile = {
   location: "Nairobi, Kenya",
   email: "sethstein02@gmail.com",
   phone: "0114900024",
+  whatsappUrl: "https://wa.me/254114900024",
   githubUser: "Seth002-ops",
   githubUrl: "https://github.com/Seth002-ops",
   linkedinUrl: "https://www.linkedin.com/in/isaac-seth-1515102b0",
@@ -63,6 +64,7 @@ export const profile = {
   ],
   timeline: [
     { date: "Nov 2024", title: "GitHub account created", text: "Started publishing code on GitHub.", tag: "Start" },
+    { date: "Dec 2026", title: "Smart Traffic & Emergency Corridor System", text: "Built a browser-based four-way intersection simulator with Q-learning, a 40-rule expert system and an emergency green corridor. Private coursework repository.", tag: "Project" },
     { date: "Jun 2026", title: "HousePick", text: "Built a rental marketplace with Express, MongoDB and JWT auth: properties, dashboards and payment records. Code is on the master branch.", tag: "Project" },
     { date: "Apr 2026", title: "Smash & Heal", text: "Built a mental awareness booking website with an Express and MongoDB REST API. Also contributed 8 commits to a shared team repository (Anto7304/spaasInnovation): intake form, Intake model and admin intake access.", tag: "Project" },
     { date: "Jul 2026", title: "MentalCare Connect", text: "Started a multi-role mental health platform with React, FastAPI, PostgreSQL and Redis.", tag: "Project" },

@@ -1,4 +1,4 @@
-import { Download, ExternalLink, Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { Download, ExternalLink, Github, Linkedin, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import ContactForm from "@/components/ContactForm";
@@ -32,6 +32,17 @@ export default function ContactPage() {
           </Reveal>
 
           <Reveal delay={0.04}>
+            <a href={profile.whatsappUrl} target="_blank" rel="noreferrer" className="card card-hover flex items-center gap-4 p-5">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-400/10 text-emerald-300"><MessageCircle size={18} /></span>
+              <div className="min-w-0 flex-1">
+                <p className="text-[11px] uppercase tracking-wider text-slate-500">WhatsApp</p>
+                <p className="truncate text-sm text-slate-200">{profile.phone}</p>
+              </div>
+              <ExternalLink size={14} className="text-slate-500" />
+            </a>
+          </Reveal>
+
+          <Reveal delay={0.08}>
             <a href={profile.githubUrl} target="_blank" rel="noreferrer" className="card card-hover flex items-center gap-4 p-5">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-400/10 text-emerald-300"><Github size={18} /></span>
               <div className="min-w-0 flex-1">
@@ -42,7 +53,7 @@ export default function ContactPage() {
             </a>
           </Reveal>
 
-          <Reveal delay={0.08}>
+          <Reveal delay={0.12}>
             <div className="card flex items-center gap-4 p-5">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-400/10 text-emerald-300"><Linkedin size={18} /></span>
               <div className="min-w-0 flex-1">
@@ -56,7 +67,7 @@ export default function ContactPage() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.12}>
+          <Reveal delay={0.16}>
             <div className="card grid gap-4 p-5 sm:grid-cols-2">
               <div className="flex items-center gap-3">
                 <MapPin size={16} className="text-emerald-300" />
@@ -75,7 +86,7 @@ export default function ContactPage() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.16}>
+          <Reveal delay={0.2}>
             <div className="card p-5">
               <p className="text-[11px] uppercase tracking-wider text-slate-500">Documents</p>
               <div className="mt-3 flex flex-wrap gap-3">
