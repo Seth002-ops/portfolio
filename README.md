@@ -63,6 +63,8 @@ It shows a fallback message if the API rate limit is hit. The contribution graph
 
 Live URL: https://isaac-seth-ihiga.vercel.app (Vercel project `isaac-seth-ihiga`, owner `seth002-ops`).
 
+Code: https://github.com/Seth002-ops/portfolio. Pushes to the `main` branch deploy to production automatically.
+
 1. Push this folder to a GitHub repository (for example `portfolio`).
 2. In Vercel: **Add New -> Project**, import the repository.
 3. Root directory: the folder that contains this `package.json` (if the repo is `career/06-portfolio`, set root to `06-portfolio` or push only this folder).
