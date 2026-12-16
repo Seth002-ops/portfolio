@@ -19,7 +19,7 @@ export default function ContactPage() {
       />
 
       <div className="mt-10 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           <Reveal>
             <a href={gmailCompose} target="_blank" rel="noreferrer" className="card card-hover flex items-center gap-4 p-5">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-400/10 text-emerald-300"><Mail size={18} /></span>
@@ -45,10 +45,10 @@ export default function ContactPage() {
           <Reveal delay={0.08}>
             <div className="card flex items-center gap-4 p-5">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-400/10 text-emerald-300"><Linkedin size={18} /></span>
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <p className="text-[11px] uppercase tracking-wider text-slate-500">LinkedIn</p>
                 {linkedinReady ? (
-                  <a href={profile.linkedinUrl} target="_blank" rel="noreferrer" className="truncate text-sm text-emerald-300 hover:underline">{profile.linkedinUrl}</a>
+                  <a href={profile.linkedinUrl} target="_blank" rel="noreferrer" className="block truncate text-sm text-emerald-300 hover:underline">{profile.linkedinUrl}</a>
                 ) : (
                   <p className="text-sm text-slate-400">Add your LinkedIn URL in the data file</p>
                 )}
