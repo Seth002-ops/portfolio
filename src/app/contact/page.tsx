@@ -1,5 +1,6 @@
 import { Download, ExternalLink, Github, Linkedin, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import TiltCard from "@/components/TiltCard";
 import SectionHeading from "@/components/SectionHeading";
 import ContactForm from "@/components/ContactForm";
 import { profile } from "@/data/profile";
@@ -20,6 +21,21 @@ export default function ContactPage() {
 
       <div className="mt-10 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="min-w-0 space-y-4">
+          <Reveal>
+            <TiltCard>
+              <div className="card relative overflow-hidden p-2.5 shadow-[0_30px_80px_-35px_rgba(0,0,0,0.95)]">
+                <div className="relative overflow-hidden rounded-xl">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={profile.photoContact} alt={profile.name} className="aspect-[16/10] w-full object-cover object-[50%_22%]" />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent p-4 pt-12">
+                    <p className="text-sm font-semibold text-white">Let&apos;s work together</p>
+                    <p className="text-[11px] text-slate-300">{profile.location} · Open to internships and junior roles</p>
+                  </div>
+                </div>
+              </div>
+            </TiltCard>
+          </Reveal>
+
           <Reveal>
             <a href={gmailCompose} target="_blank" rel="noreferrer" className="card card-hover flex items-center gap-4 p-5">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-400/10 text-emerald-300"><Mail size={18} /></span>

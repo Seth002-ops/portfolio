@@ -4,6 +4,7 @@ import Reveal from "@/components/Reveal";
 import Typewriter from "@/components/Typewriter";
 import SectionHeading from "@/components/SectionHeading";
 import GitHubStats from "@/components/GitHubStats";
+import TiltCard from "@/components/TiltCard";
 import { profile, techStack } from "@/data/profile";
 import { projects } from "@/data/projects";
 
@@ -77,30 +78,32 @@ export default function HomePage() {
             </Reveal>
           </div>
 
-          {/* PHOTO PLACEHOLDER */}
+          {/* PORTRAIT */}
           <Reveal delay={0.2} className="relative mx-auto w-full max-w-sm">
-            <div className="card relative overflow-hidden p-3">
-              <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-teal-900 via-[#0b1a20] to-slate-950">
-                <div className="absolute inset-0 opacity-40 [background-image:radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:18px_18px]" />
-                {profile.photo ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={profile.photo} alt={profile.name} className="h-full w-full object-cover" />
-                ) : (
-                  <div className="relative text-center">
-                    <div className="mx-auto grid h-28 w-28 place-items-center rounded-full border border-emerald-400/30 bg-emerald-400/10 text-4xl font-semibold text-emerald-300">
-                      {profile.monogram}
+            <TiltCard className="relative">
+              <div className="pointer-events-none absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-emerald-400/25 via-teal-500/10 to-transparent blur-2xl" />
+              <div className="card relative overflow-hidden p-3 shadow-[0_30px_80px_-35px_rgba(0,0,0,0.95)]">
+                <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-teal-900 via-[#0b1a20] to-slate-950">
+                  {profile.photo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={profile.photo} alt={profile.name} className="h-full w-full object-cover" />
+                  ) : (
+                    <div className="relative text-center">
+                      <div className="mx-auto grid h-28 w-28 place-items-center rounded-full border border-emerald-400/30 bg-emerald-400/10 text-4xl font-semibold text-emerald-300">
+                        {profile.monogram}
+                      </div>
+                      <p className="mt-4 text-sm font-medium text-white">{profile.name}</p>
+                      <p className="mt-1 text-xs text-slate-400">{profile.headline}</p>
+                      <p className="mt-4 text-[10px] uppercase tracking-[0.2em] text-slate-500">Photo placeholder</p>
                     </div>
-                    <p className="mt-4 text-sm font-medium text-white">{profile.name}</p>
-                    <p className="mt-1 text-xs text-slate-400">{profile.headline}</p>
-                    <p className="mt-4 text-[10px] uppercase tracking-[0.2em] text-slate-500">Photo placeholder</p>
+                  )}
+                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl border border-white/10 bg-black/40 px-3 py-2 backdrop-blur">
+                    <span className="text-[11px] text-slate-200">{profile.location} · Open to work</span>
+                    <span className="h-2 w-2 rounded-full bg-emerald-400" />
                   </div>
-                )}
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl border border-white/10 bg-black/40 px-3 py-2 backdrop-blur">
-                  <span className="text-[11px] text-slate-200">{profile.location} · Open to work</span>
-                  <span className="h-2 w-2 rounded-full bg-emerald-400" />
                 </div>
               </div>
-            </div>
+            </TiltCard>
 
             <div className="card absolute -left-4 top-8 hidden bg-[#0a0f14]/90 px-3.5 py-2.5 sm:block">
               <p className="text-sm font-semibold text-white">81</p>

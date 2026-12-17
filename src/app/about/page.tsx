@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Hammer, MessageSquare, ShieldCheck, Target } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import TiltCard from "@/components/TiltCard";
 import SectionHeading from "@/components/SectionHeading";
 import { profile } from "@/data/profile";
 
@@ -15,32 +16,47 @@ export default function AboutPage() {
         description="A software engineering student who learns by building complete products for real needs."
       />
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-[1.4fr_0.6fr]">
+      <div className="mt-10 grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+        <Reveal delay={0.05}>
+          <TiltCard className="mx-auto w-full max-w-md">
+            <div className="card relative overflow-hidden p-2.5 shadow-[0_30px_80px_-35px_rgba(0,0,0,0.95)]">
+              <div className="relative overflow-hidden rounded-xl">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={profile.photoAbout} alt={profile.name} className="aspect-[4/5] w-full object-cover" />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent p-4 pt-16">
+                  <p className="text-sm font-semibold text-white">{profile.name}</p>
+                  <p className="text-[11px] text-slate-300">{profile.location} · Open to work</p>
+                </div>
+              </div>
+            </div>
+          </TiltCard>
+        </Reveal>
+
         <div className="space-y-5">
           {profile.about.map((para, i) => (
             <Reveal key={i} delay={i * 0.05}>
               <p className="text-base leading-relaxed text-slate-300">{para}</p>
             </Reveal>
           ))}
-        </div>
 
-        <Reveal delay={0.1}>
-          <div className="card space-y-4 p-6">
-            <p className="eyebrow">Quick facts</p>
-            {[
-              ["Location", profile.location],
-              ["Focus", "Full stack, Flutter, payments, security"],
-              ["Languages", "Python, JavaScript, Dart, SQL"],
-              ["Currently", "Open to internships and graduate roles"],
-              ["GitHub", "@" + profile.githubUser],
-            ].map(([k, v]) => (
-              <div key={k} className="border-b border-white/[0.06] pb-3 last:border-0 last:pb-0">
-                <p className="text-[11px] uppercase tracking-wider text-slate-500">{k}</p>
-                <p className="mt-0.5 text-sm text-slate-200">{v}</p>
-              </div>
-            ))}
-          </div>
-        </Reveal>
+          <Reveal delay={0.1}>
+            <div className="card space-y-4 p-6">
+              <p className="eyebrow">Quick facts</p>
+              {[
+                ["Location", profile.location],
+                ["Focus", "Full stack, Flutter, payments, security"],
+                ["Languages", "Python, JavaScript, Dart, SQL"],
+                ["Currently", "Open to internships and graduate roles"],
+                ["GitHub", "@" + profile.githubUser],
+              ].map(([k, v]) => (
+                <div key={k} className="border-b border-white/[0.06] pb-3 last:border-0 last:pb-0">
+                  <p className="text-[11px] uppercase tracking-wider text-slate-500">{k}</p>
+                  <p className="mt-0.5 text-sm text-slate-200">{v}</p>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
       </div>
 
       {/* TIMELINE */}

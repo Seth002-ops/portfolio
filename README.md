@@ -30,7 +30,7 @@ All content is in `src/data/`:
 | `src/data/skills.ts` | Skills, levels and evidence |
 | `src/data/blog.ts` | Blog posts |
 
-Fill the remaining `[placeholders]` (portfolio URL, leadership roles, volunteer work). To add a photo, put `photo.jpg` in `public/` and set `photo: "/photo.jpg"` in `profile.ts`. The verified C++ Essentials 1 badge lives in `public/certificates/` and is listed in `profile.ts`.
+Fill the remaining `[placeholders]` (portfolio URL, leadership roles, volunteer work). The edited portrait images are in `public/images/` and set in `profile.ts` (`photo`, `photoAbout`, `photoContact`, `avatar`). The verified C++ Essentials 1 badge lives in `public/certificates/` and is listed in `profile.ts`.
 
 The CV and resume PDFs are in `public/CV.pdf` and `public/Resume.pdf`. Copy the new files from `career/02-cv/` after you rebuild them.
 

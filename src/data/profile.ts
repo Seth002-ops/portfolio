@@ -20,7 +20,10 @@ export const profile = {
   githubUrl: "https://github.com/Seth002-ops",
   linkedinUrl: "https://www.linkedin.com/in/isaac-seth-1515102b0",
   portfolioUrl: "https://isaac-seth-ihiga.vercel.app",
-  photo: "", // put a photo in /public/photo.jpg and set this to "/photo.jpg"
+  photo: "/images/isaac-hero.webp",
+  photoAbout: "/images/isaac-about.webp",
+  photoContact: "/images/isaac-contact.webp",
+  avatar: "/images/isaac-avatar.webp",
   availability: "Open to software engineering internships and graduate developer roles",
   pitch:
     "I build secure, complete applications. From a Flutter point-of-sale app with M-Pesa STK Push payments to a live React and FastAPI mental health platform with 81 API endpoints, I take ideas from UI to database to deployment.",

@@ -28,9 +28,14 @@ export default function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-[#05070a]/80 backdrop-blur-xl">
       <nav className="container-page flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-emerald-400 text-sm font-bold text-slate-950">
-            {profile.monogram}
-          </span>
+          {profile.avatar ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={profile.avatar} alt={profile.name} className="h-8 w-8 rounded-lg object-cover ring-1 ring-emerald-400/40" />
+          ) : (
+            <span className="grid h-8 w-8 place-items-center rounded-lg bg-emerald-400 text-sm font-bold text-slate-950">
+              {profile.monogram}
+            </span>
+          )}
           <span className="text-sm font-semibold text-white">{profile.name}</span>
         </Link>
 
