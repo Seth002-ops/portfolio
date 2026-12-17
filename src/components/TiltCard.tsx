@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { useReducedMotion } from "framer-motion";
 
 export default function TiltCard({
@@ -17,6 +17,19 @@ export default function TiltCard({
   const [glare, setGlare] = useState({ x: 50, y: 50, opacity: 0 });
   const frame = useRef<number | null>(null);
 
+  useEffect(() => {
+    if (reduce) {
+      if (frame.current) cancelAnimationFrame(frame.current);
+      frame.current = null;
+      setTransform("perspective(1100px) rotateX(0deg) rotateY(0deg)");
+      setGlare((g) => ({ ...g, opacity: 0 }));
+    }
+    return () => {
+      if (frame.current) cancelAnimationFrame(frame.current);
+      frame.current = null;
+    };
+  }, [reduce]);
+
   function handleMove(e: ReactPointerEvent<HTMLDivElement>) {
     if (reduce || e.pointerType === "touch") return;
     const rect = e.currentTarget.getBoundingClientRect();
@@ -26,6 +39,7 @@ export default function TiltCard({
     const rotateX = (0.5 - py) * maxTilt * 2;
     if (frame.current) cancelAnimationFrame(frame.current);
     frame.current = requestAnimationFrame(() => {
+      frame.current = null;
       setTransform(
         `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`
       );
@@ -35,6 +49,7 @@ export default function TiltCard({
 
   function handleLeave() {
     if (frame.current) cancelAnimationFrame(frame.current);
+    frame.current = null;
     setTransform("perspective(1100px) rotateX(0deg) rotateY(0deg)");
     setGlare((g) => ({ ...g, opacity: 0 }));
   }
