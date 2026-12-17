@@ -30,6 +30,11 @@ export default function AboutPage() {
               </div>
             </div>
           </TiltCard>
+          <div className="mt-4 flex justify-center">
+            <Link href="/gallery" className="btn-ghost !py-2 !text-xs">
+              View 3D portrait gallery <ArrowRight size={14} />
+            </Link>
+          </div>
         </Reveal>
 
         <div className="space-y-5">
