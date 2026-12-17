@@ -296,9 +296,9 @@ export const projects: Project[] = [
     categories: ["Web Development", "Backend Systems", "APIs", "Database"],
     tech: ["HTML5", "CSS3", "JavaScript", "Node.js", "Express", "MongoDB", "Mongoose", "JWT", "bcrypt"],
     featured: false,
-    status: "Code complete; not deployed. M-PESA payments are a placeholder.",
+    status: "Code complete on main; not deployed. M-PESA payments are a placeholder.",
     repoUrl: "https://github.com/Seth002-ops/housepick-",
-    note: "Code is on the master branch. The default main branch holds only a README.",
+    note: "Code is on the main branch. node_modules was removed and a root .gitignore was added.",
     overview:
       "A rental marketplace where landlords list homes and tenants browse, search and start payments, with tenant, landlord and admin dashboards backed by a Node.js and MongoDB REST API.",
     problem:
@@ -330,9 +330,9 @@ export const projects: Project[] = [
       "Property listing loaded from the API",
     ],
     lessons: [
-      "The default branch matters: the full code was on master while main only had a README.",
+      "The default branch matters: keep the full code on main so visitors see it first.",
       "README claims must match the code: M-PESA, encrypted chat and rate limiting are listed but not implemented yet.",
-      "Do not commit node_modules: the backend folder in the repo includes node_modules.",
+      "Do not commit node_modules: it was removed from the repo and a root .gitignore now keeps it out.",
     ],
     impact: [
       "4 Express route groups, 4 Mongoose models and 6 HTML pages for tenant, landlord and admin flows.",
@@ -340,9 +340,8 @@ export const projects: Project[] = [
       "Not deployed. Payments are a placeholder: payments.js has a TODO for the Safaricom Daraja API.",
     ],
     future: [
-      "Move the code from master to the default main branch, or switch the default branch.",
       "Implement the Safaricom Daraja M-PESA integration and payment callbacks.",
-      "Remove node_modules, add a .gitignore, tests and real rate limiting.",
+      "Add tests and real rate limiting.",
     ],
     highlights: [
       { label: "API route groups", value: "4" },
