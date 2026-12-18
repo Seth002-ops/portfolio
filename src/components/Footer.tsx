@@ -18,7 +18,6 @@ const columns = [
       { href: "/education", label: "Education" },
       { href: "/achievements", label: "Achievements" },
       { href: "/blog", label: "Blog" },
-      { href: "/gallery", label: "Gallery" },
       { href: "/contact", label: "Contact" },
     ],
   },
