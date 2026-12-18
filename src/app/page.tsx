@@ -86,7 +86,7 @@ export default function HomePage() {
                 <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-teal-900 via-[#0b1a20] to-slate-950">
                   {profile.photo ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={profile.photo} alt={profile.name} className="h-full w-full object-contain" />
+                    <img src={profile.photo} alt={profile.name} className="h-full w-full object-cover" />
                   ) : (
                     <div className="relative text-center">
                       <div className="mx-auto grid h-28 w-28 place-items-center rounded-full border border-emerald-400/30 bg-emerald-400/10 text-4xl font-semibold text-emerald-300">
