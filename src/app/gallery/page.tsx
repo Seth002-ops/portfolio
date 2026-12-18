@@ -4,49 +4,38 @@ import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import TiltCard from "@/components/TiltCard";
 
-const portraits = [
-  {
-    src: "/images/gallery/hero-3d.webp",
-    title: "Hero portrait",
-    caption: "Stylized 3D render of the studio hero portrait.",
-    alt: "3D-rendered portrait of Isaac Seth Ihiga in a dark hoodie against a dark teal background",
-    ratio: "aspect-[4/5]",
-  },
-];
-
 export default function GalleryPage() {
   return (
     <div className="container-page py-16">
       <SectionHeading
         eyebrow="Optional gallery"
         title="3D portrait gallery"
-        description="Stylized 3D-rendered versions of the edited portraits. The main portfolio pages still use the edited photos."
+        description="A stylized 3D-rendered version of the edited hero portrait. The main portfolio pages still use the edited photos."
       />
 
       <div className="mt-10 mx-auto max-w-sm">
-        {portraits.map((item, i) => (
-          <Reveal key={item.src} delay={i * 0.06}>
-            <TiltCard>
-              <figure className="card overflow-hidden p-2.5 shadow-[0_30px_80px_-35px_rgba(0,0,0,0.95)]">
-                <div className="relative overflow-hidden rounded-xl bg-[#06100f]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={item.src}
-                    alt={item.alt}
-                    loading={i === 0 ? "eager" : "lazy"}
-                    className={`w-full object-cover ${item.ratio}`}
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent p-4 pt-16">
-                    <figcaption>
-                      <p className="text-sm font-semibold text-white">{item.title}</p>
-                      <p className="text-[11px] text-slate-300">{item.caption}</p>
-                    </figcaption>
-                  </div>
+        <Reveal>
+          <TiltCard>
+            <figure className="card overflow-hidden p-2.5 shadow-[0_30px_80px_-35px_rgba(0,0,0,0.95)]">
+              <div className="relative overflow-hidden rounded-xl bg-[#06100f]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/gallery/hero-3d.webp"
+                  alt="3D-rendered portrait of Isaac Seth Ihiga in a dark hoodie against a dark teal background"
+                  className="w-full aspect-[4/5] object-cover"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent p-4 pt-16">
+                  <figcaption>
+                    <p className="text-sm font-semibold text-white">Hero portrait</p>
+                    <p className="text-[11px] text-slate-300">
+                      Stylized 3D render of the studio hero portrait.
+                    </p>
+                  </figcaption>
                 </div>
-              </figure>
-            </TiltCard>
-          </Reveal>
-        ))}
+              </div>
+            </figure>
+          </TiltCard>
+        </Reveal>
       </div>
 
       <Reveal delay={0.15}>

@@ -84,19 +84,8 @@ export default function HomePage() {
               <div className="pointer-events-none absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-emerald-400/25 via-teal-500/10 to-transparent blur-2xl" />
               <div className="card relative overflow-hidden p-3 shadow-[0_30px_80px_-35px_rgba(0,0,0,0.95)]">
                 <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-teal-900 via-[#0b1a20] to-slate-950">
-                  {profile.photo ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={profile.photo} alt={profile.name} className="h-full w-full object-cover" />
-                  ) : (
-                    <div className="relative text-center">
-                      <div className="mx-auto grid h-28 w-28 place-items-center rounded-full border border-emerald-400/30 bg-emerald-400/10 text-4xl font-semibold text-emerald-300">
-                        {profile.monogram}
-                      </div>
-                      <p className="mt-4 text-sm font-medium text-white">{profile.name}</p>
-                      <p className="mt-1 text-xs text-slate-400">{profile.headline}</p>
-                      <p className="mt-4 text-[10px] uppercase tracking-[0.2em] text-slate-500">Photo placeholder</p>
-                    </div>
-                  )}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={profile.photo} alt={profile.name} className="h-full w-full object-cover" />
                   <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl border border-white/10 bg-black/40 px-3 py-2 backdrop-blur">
                     <span className="text-[11px] text-slate-200">{profile.location} · Open to work</span>
                     <span className="h-2 w-2 rounded-full bg-emerald-400" />
