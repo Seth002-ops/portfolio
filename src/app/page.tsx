@@ -83,7 +83,7 @@ export default function HomePage() {
             <TiltCard className="relative">
               <div className="pointer-events-none absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-emerald-400/25 via-teal-500/10 to-transparent blur-2xl" />
               <div className="card relative overflow-hidden p-3 shadow-[0_30px_80px_-35px_rgba(0,0,0,0.95)]">
-                <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-teal-900 via-[#0b1a20] to-slate-950">
+                <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-teal-900 via-[#0b1a20] to-slate-950">
                   {profile.photo ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={profile.photo} alt={profile.name} className="h-full w-full object-cover" />
