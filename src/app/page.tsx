@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Download, ExternalLink, Github, Mail, MapPin, MessageCircle } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import Typewriter from "@/components/Typewriter";
@@ -84,8 +85,14 @@ export default function HomePage() {
               <div className="pointer-events-none absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-emerald-400/25 via-teal-500/10 to-transparent blur-2xl" />
               <div className="card relative overflow-hidden p-3 shadow-[0_30px_80px_-35px_rgba(0,0,0,0.95)]">
                 <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-teal-900 via-[#0b1a20] to-slate-950">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={profile.photo} alt={profile.name} className="h-full w-full object-cover" />
+                  <Image
+                    src={profile.photo}
+                    alt={profile.name}
+                    fill
+                    sizes="(max-width: 640px) 90vw, 384px"
+                    className="object-cover"
+                    priority
+                  />
                   <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl border border-white/10 bg-black/40 px-3 py-2 backdrop-blur">
                     <span className="text-[11px] text-slate-200">{profile.location} · Open to work</span>
                     <span className="h-2 w-2 rounded-full bg-emerald-400" />
