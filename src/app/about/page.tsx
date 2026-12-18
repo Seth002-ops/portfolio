@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Hammer, MessageSquare, ShieldCheck, Target } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import TiltCard from "@/components/TiltCard";
@@ -20,9 +21,14 @@ export default function AboutPage() {
         <Reveal delay={0.05}>
           <TiltCard className="mx-auto w-full max-w-md">
             <div className="card relative overflow-hidden p-2.5 shadow-[0_30px_80px_-35px_rgba(0,0,0,0.95)]">
-              <div className="relative overflow-hidden rounded-xl">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={profile.photoAbout} alt={profile.name} className="aspect-[4/5] w-full object-cover" />
+              <div className="relative aspect-[4/5] overflow-hidden rounded-xl">
+                <Image
+                  src={profile.photoAbout}
+                  alt={profile.name}
+                  fill
+                  sizes="(max-width: 640px) 90vw, 384px"
+                  className="object-cover"
+                />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent p-4 pt-16">
                   <p className="text-sm font-semibold text-white">{profile.name}</p>
                   <p className="text-[11px] text-slate-300">{profile.location} · Open to work</p>

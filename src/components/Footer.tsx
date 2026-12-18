@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Github, Linkedin, Mail, MessageCircle } from "lucide-react";
 import { profile } from "@/data/profile";
 
@@ -30,8 +31,7 @@ export default function Footer() {
         <div className="md:col-span-2">
           <div className="flex items-center gap-2.5">
             {profile.avatar ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={profile.avatar} alt={profile.name} className="h-8 w-8 rounded-lg object-cover ring-1 ring-emerald-400/40" />
+              <Image src={profile.avatar} alt={profile.name} width={32} height={32} className="h-8 w-8 rounded-lg object-cover ring-1 ring-emerald-400/40" />
             ) : (
               <span className="grid h-8 w-8 place-items-center rounded-lg bg-emerald-400 text-sm font-bold text-slate-950">
                 {profile.monogram}

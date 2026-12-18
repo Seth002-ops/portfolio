@@ -1,4 +1,5 @@
 import { Download, ExternalLink, Github, Linkedin, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import TiltCard from "@/components/TiltCard";
 import SectionHeading from "@/components/SectionHeading";
@@ -24,9 +25,14 @@ export default function ContactPage() {
           <Reveal>
             <TiltCard>
               <div className="card relative overflow-hidden p-2.5 shadow-[0_30px_80px_-35px_rgba(0,0,0,0.95)]">
-                <div className="relative overflow-hidden rounded-xl">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={profile.photoContact} alt={profile.name} className="aspect-[16/10] w-full object-cover object-[50%_22%]" />
+                <div className="relative aspect-[16/10] overflow-hidden rounded-xl">
+                  <Image
+                    src={profile.photoContact}
+                    alt={profile.name}
+                    fill
+                    sizes="(max-width: 640px) 90vw, 480px"
+                    className="object-cover object-[50%_22%]"
+                  />
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent p-4 pt-12">
                     <p className="text-sm font-semibold text-white">Let&apos;s work together</p>
                     <p className="text-[11px] text-slate-300">{profile.location} · Open to internships and junior roles</p>
