@@ -20,7 +20,7 @@ export const profile = {
   githubUrl: "https://github.com/Seth002-ops",
   linkedinUrl: "https://www.linkedin.com/in/isaac-seth-1515102b0",
   portfolioUrl: "https://isaac-seth-ihiga.vercel.app",
-  photo: "/images/isaac-hero.webp",
+  photo: "/images/isaac-avatar.webp",
   photoAbout: "/images/isaac-about.webp",
   photoContact: "/images/isaac-contact.webp",
   avatar: "/images/isaac-avatar.webp",
