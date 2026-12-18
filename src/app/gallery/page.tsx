@@ -12,27 +12,6 @@ const portraits = [
     alt: "3D-rendered portrait of Isaac Seth Ihiga in a dark hoodie against a dark teal background",
     ratio: "aspect-[4/5]",
   },
-  {
-    src: "/images/gallery/about-3d.webp",
-    title: "About portrait",
-    caption: "Stylized 3D render of the smiling portrait.",
-    alt: "3D-rendered smiling portrait of Isaac Seth Ihiga in a dark hoodie against a dark teal background",
-    ratio: "aspect-[4/5]",
-  },
-  {
-    src: "/images/gallery/contact-3d.webp",
-    title: "Contact portrait",
-    caption: "Stylized 3D render of the contact portrait.",
-    alt: "3D-rendered neutral portrait of Isaac Seth Ihiga in a dark hoodie against a dark teal background",
-    ratio: "aspect-square",
-  },
-  {
-    src: "/images/gallery/avatar-3d.webp",
-    title: "Profile portrait",
-    caption: "Stylized 3D render of the profile avatar.",
-    alt: "3D-rendered headshot of Isaac Seth Ihiga in a dark hoodie against a dark teal background",
-    ratio: "aspect-square",
-  },
 ];
 
 export default function GalleryPage() {
@@ -44,7 +23,7 @@ export default function GalleryPage() {
         description="Stylized 3D-rendered versions of the edited portraits. The main portfolio pages still use the edited photos."
       />
 
-      <div className="mt-10 grid items-start gap-6 sm:grid-cols-2 lg:mx-auto lg:max-w-5xl">
+      <div className="mt-10 mx-auto max-w-sm">
         {portraits.map((item, i) => (
           <Reveal key={item.src} delay={i * 0.06}>
             <TiltCard>
